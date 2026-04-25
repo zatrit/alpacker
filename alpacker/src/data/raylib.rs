@@ -1,7 +1,4 @@
-use raylib::{
-    audio::{Music, RaylibAudio, Wave},
-    texture::Image,
-};
+use raylib::texture::Image;
 use std::{ffi::OsStr, io, path::Path};
 
 use crate::{Asset, AssetResult, Pack};
@@ -61,60 +58,4 @@ pub trait RaylibAsset<'r>: Sized {
         system: &'r mut Self::System,
         path: impl AsRef<Path>,
     ) -> Result<Self, Self::Error>;
-}
-
-/// Extension trait for `Pack` to provide convenient loading of raylib assets.
-pub trait PackRaylibExt<'r>: Pack {
-    /// Retrieves a raylib asset from the pack, using the necessary raylib system.
-    fn get_raylib<A: RaylibAsset<'r>>(
-        &mut self,
-        system: &'r mut A::System,
-        path: impl AsRef<Path>,
-    ) -> Result<A, A::Error> {
-        A::load(self, system, path)
-    }
-}
-
-/// Implements `PackRaylibExt` for all `Pack` implementations.
-impl<P: Pack> PackRaylibExt<'_> for P {}
-
-/// Implements `RaylibAsset` for `Wave`, allowing it to be loaded from a pack.
-///
-/// - Uses `RaylibAudio` to create a `Wave` from raw audio data.
-/// - Determines the file type from the path (default: `.wav`).
-/// - Loads the `Wave` into memory using raylib.
-impl<'r> RaylibAsset<'r> for Wave<'r> {
-    type System = RaylibAudio;
-    type Error = RaylibError;
-
-    fn load(
-        pack: &mut impl Pack,
-        system: &'r mut Self::System,
-        path: impl AsRef<Path>,
-    ) -> Result<Self, Self::Error> {
-        let data = pack.get::<Vec<u8>>(&path)?;
-        let ext = file_type(path.as_ref(), "wav");
-
-        system
-            .new_wave_from_memory(&ext, &data)
-            .map_err(RaylibError::Raylib)
-    }
-}
-
-impl<'r> RaylibAsset<'r> for Music<'r> {
-    type System = RaylibAudio;
-    type Error = RaylibError;
-
-    fn load(
-        pack: &mut impl Pack,
-        system: &'r mut Self::System,
-        path: impl AsRef<Path>,
-    ) -> Result<Self, Self::Error> {
-        let data = pack.get::<Vec<u8>>(&path)?;
-        let ext = file_type(path.as_ref(), "wav");
-
-        system
-            .new_music_from_memory(&ext, &data)
-            .map_err(RaylibError::Raylib)
-    }
 }

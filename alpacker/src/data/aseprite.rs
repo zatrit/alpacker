@@ -74,6 +74,9 @@ where
 
     fn load(pack: &mut impl Pack, path: impl AsRef<Path>) -> AssetResult<Self> {
         let meta = M::load(pack, &path).map_err(SpriteError::Meta)?;
+
+        // It's necessary to implement "manual map" here, because it use map_err and `?`
+        #[allow(clippy::manual_map)]
         let image = match meta.image_path(path) {
             Some(path) => Some(I::load(pack, path).map_err(SpriteError::Image)?),
             None => None,
