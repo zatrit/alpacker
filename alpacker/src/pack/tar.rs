@@ -5,11 +5,11 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use crate::{DefaultHasher, MANIFEST_FILE, Pack, PackManifest, Raw};
+use crate::{AssetBuildHasher, MANIFEST_FILE, Pack, PackManifest, Raw};
 
 /// TAR archive implementation of the Pack trait
 #[derive(Debug)]
-pub struct TarPack<S = DefaultHasher> {
+pub struct TarPack<S = AssetBuildHasher> {
     /// Stores the contents of the files in the archive as a hash map,
     /// where the key is the file path and the value is the file content.
     contents: HashMap<PathBuf, Vec<u8>, S>,

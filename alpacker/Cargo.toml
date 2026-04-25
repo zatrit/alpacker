@@ -15,7 +15,7 @@ tar = { workspace = true, optional = true }
 
 image = { workspace = true, optional = true }
 aseprite = { version = "0.1", optional = true }
-twox-hash = { version = "2.1", optional = true }
+ahash = { version = "0.8", optional = true }
 raylib = { version = "5.5", optional = true, default-features = false }
 
 [dev-dependencies]
@@ -23,7 +23,7 @@ rstest = { workspace = true }
 image = { workspace = true, features = ["png"] }
 
 [features]
-default = ["collect-errors", "tarzst", "twox-hash", "fs"]
+default = ["collect-errors", "tarzst", "ahash", "fs"]
 nobuild = ["raylib?/nobuild"]
 fs = []
 collect-errors = []

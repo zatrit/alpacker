@@ -7,16 +7,17 @@ mod fs;
 pub use fs::*;
 use serde::{Deserialize, Serialize};
 
-use std::{hash, io, path::Path};
+use std::{io, path::Path};
 use thiserror::Error;
 
-// Defines the default hasher to use for hash maps.
-// Uses `twox-hash` if the feature is enabled, otherwise falls back to `RandomState`.
-#[cfg(feature = "twox-hash")]
-pub type DefaultHasher = hash::BuildHasherDefault<twox_hash::XxHash64>;
+// Defines the default hasher to use for asset hash maps.
+// Uses `ahash` if the feature is enabled, otherwise falls back to `std::hash::RandomState`.
+// AHash is a high performance keyed hash function.
+#[cfg(feature = "ahash")]
+pub type AssetBuildHasher = ahash::RandomState;
 
-#[cfg(not(feature = "twox-hash"))]
-pub type DefaultHasher = hash::RandomState;
+#[cfg(not(feature = "ahash"))]
+pub type AssetBuildHasher = std::hash::RandomState;
 
 /// A type alias for [Asset] loading results, associating each asset with its error type.
 #[allow(type_alias_bounds)]

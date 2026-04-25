@@ -15,12 +15,12 @@ bzip2 = { workspace = true, optional = true }
 tar = { workspace = true, optional = true }
 lz4_flex = { workspace = true, optional = true }
 
-oxipng = { version = "9.1", optional = true, features = ["zopfli"] }
+oxipng = { version = "10.1", optional = true, features = ["zopfli"] }
 glob = { version = "0.3", optional = true }
 walkdir = "2.5"
 
 [dev-dependencies]
-testdir = "0.9"
+testdir = "0.10"
 
 [features]
 default = ["tarzst", "oxipng"]
