@@ -7,6 +7,9 @@ pub mod image;
 #[cfg(feature = "raylib")]
 pub mod raylib;
 
+#[cfg(feature = "kira")]
+pub mod kira;
+
 use std::{
     io::{Error, Read},
     path::Path,

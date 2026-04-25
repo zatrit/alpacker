@@ -132,10 +132,10 @@ impl Drop for PackBuilder {
     /// Removes the temporary directory when the `PackBuilder` is dropped,
     /// if the `remove_dir` flag is set to `true`.
     fn drop(&mut self) {
-        if self.cleanup_on_drop {
-            if let Err(err) = fs::remove_dir_all(&self.work_dir) {
-                eprintln!("Warning: Failed to remove temp dir: {err}");
-            }
+        if self.cleanup_on_drop
+            && let Err(err) = fs::remove_dir_all(&self.work_dir)
+        {
+            eprintln!("Warning: Failed to remove temp dir: {err}");
         }
     }
 }

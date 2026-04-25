@@ -39,7 +39,7 @@ pub struct PackManifest {
 }
 
 /// Represents a raw file inside an asset pack.
-pub struct Raw<'p, R: io::Read + io::Seek> {
+pub struct Raw<'p, R> {
     pub size_hint: Option<usize>,
     pub path: &'p Path,
     pub read: R,
