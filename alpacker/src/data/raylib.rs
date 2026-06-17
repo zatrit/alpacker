@@ -14,23 +14,23 @@ fn file_type(path: &Path, default: &str) -> String {
 
 /// Error type for raylib asset operations, supporting both raylib and I/O errors.
 #[derive(Debug, thiserror::Error)]
-pub enum RaylibError {
+pub enum ImageError {
     #[error("Raylib error: {0}")]
-    Raylib(#[from] raylib::error::Error),
+    Raylib(#[from] raylib::error::InvalidImageError),
 
     #[error("I/0 error: {0}")]
     Io(#[from] io::Error),
 }
 
 impl Asset for Image {
-    type Error = RaylibError;
+    type Error = ImageError;
 
     fn load(pack: &mut impl Pack, path: impl AsRef<Path>) -> AssetResult<Self> {
         let path = path.as_ref();
         let data = pack.get::<Vec<u8>>(path)?;
         let ext = file_type(path, "png");
 
-        Image::load_image_from_mem(&ext, &data).map_err(RaylibError::Raylib)
+        Image::load_image_from_mem(&ext, &data).map_err(ImageError::Raylib)
     }
 }
 
